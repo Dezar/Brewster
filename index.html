@@ -32,7 +32,7 @@ nav a:hover{color:var(--amber)}
     <li><a href="#toasts">Toasts</a></li>
     <li><a href="#rules">Rules</a></li>
     <li class="hide-s"><a href="#flock">The Flock</a></li>
-    <li class="hide-s"><a href="#merch">Merch</a></li>
+    <li><a href="merch.html">Merch</a></li>
     <li><a href="#raise">Raise one</a></li>
   </ul>
 </nav>
@@ -209,35 +209,27 @@ section{padding:clamp(48px,8vw,96px) clamp(16px,5vw,64px)}
 </section>
 
 <style>
-#merch{background:var(--brown);color:var(--cream);border-top:6px solid var(--amber)}
+#merch{background:var(--brown);color:var(--cream);border-top:6px solid var(--amber);text-align:center}
 #merch .sec-title{color:var(--amber)}
-#merch .sec-sub{color:var(--cream2)}
-.shirts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.shirt{background:var(--cream);border:4px solid var(--amber);border-radius:22px;padding:14px 14px 18px;color:var(--brown);text-align:center;cursor:pointer;font:inherit;transition:transform .15s}
-.shirt:hover{transform:translateY(-5px) rotate(-.8deg)}
-.sbox{width:100%}
-.sbox img{width:100%;height:auto;display:block}
-.shirt h3{font-size:19px;color:var(--red);margin-top:4px}
-.shirt p{font-weight:800;font-size:14px;margin-top:4px}
-.soon{display:inline-block;margin-top:30px;background:var(--red);color:#fff;font-family:"Bowlby One",system-ui,sans-serif;font-size:18px;padding:12px 22px;border-radius:14px;border:3px solid var(--cream);transform:rotate(-2deg)}
-#lb{position:fixed;inset:0;background:rgba(11,21,48,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;flex-direction:column;gap:14px}
-#lb.on{display:flex}
-#lb img{max-width:min(92vw,620px);max-height:72vh;height:auto;width:auto}
-#lb .cap{font-family:"Bowlby One",system-ui,sans-serif;color:var(--amber);font-size:22px;text-align:center}
-#lb button{font-family:"Bowlby One",system-ui,sans-serif;font-size:16px;padding:10px 20px;border-radius:12px;border:3px solid var(--cream);background:var(--red);color:#fff;cursor:pointer}
-@media (max-width:760px){.shirts{grid-template-columns:1fr 1fr}}
-@media (max-width:440px){.shirts{grid-template-columns:1fr}}
+#merch .sec-sub{color:var(--cream2);margin-left:auto;margin-right:auto}
+.tease{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto 34px}
+.tease a{background:var(--cream);border:4px solid var(--amber);border-radius:22px;padding:10px;display:block;transition:transform .15s}
+.tease a:hover{transform:translateY(-5px) rotate(-.8deg)}
+.tease img{width:100%;height:auto;display:block}
+@media (max-width:560px){.tease{grid-template-columns:1fr 1fr}.tease a:nth-child(3){display:none}}
 </style>
 <section id="merch">
   <div class="wrap">
     <h2 class="sec-title">Wear the <em style="color:var(--cream)">Bird.</em></h2>
-    <p class="sec-sub">Rooster badges headed for shirts. Tap one to see it up close. Not for sale yet, but the flock is getting ready.</p>
-    
-    <div class="shirts" id="shirts"></div>
-    <div class="soon">Coming soon</div>
+    <p class="sec-sub">Rooster badges headed for shirts. Not for sale yet, but the flock is getting ready.</p>
+    <div class="tease">
+      <a href="merch.html" aria-label="See all merch"><img loading="lazy" src="img/shirt-never-fly-solo.webp" alt="Never Fly Solo badge" width="720" height="720"></a>
+      <a href="merch.html" aria-label="See all merch"><img loading="lazy" src="img/shirt-dont-count.webp" alt="Roosters Don't Count Beers badge" width="720" height="720"></a>
+      <a href="merch.html" aria-label="See all merch"><img loading="lazy" src="img/shirt-free-range.webp" alt="Free Range Drinking badge" width="720" height="720"></a>
+    </div>
+    <a class="btn p" href="merch.html">See all merch</a>
   </div>
 </section>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Design preview"><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><button type="button" id="lbX">Close</button></div>
 
 <style>
 footer{background:#0b1530;color:var(--cream2);padding:36px clamp(16px,5vw,64px);text-align:center;border-top:6px solid var(--amber)}
@@ -348,20 +340,6 @@ footer img{height:110px;width:auto;margin:0 auto 6px;display:block}
   document.getElementById("rNext").addEventListener("click",raise);
   document.getElementById("rCopy").addEventListener("click",function(e){copy(rT.textContent,e.currentTarget)});
 
-  // merch
-  var SH=[["never-fly-solo","Never Fly Solo","Brewster's Law, in badge form."],["free-range","Free Range Drinking","Lawn chair. Shades. No plans."],["ipa-lot","IPA Lot When I Drink","For the friend who gets sentimental."],["dont-count","Roosters Don't Count Beers","They make beers count."],["wish-beer","Wish You Were Beer","For the one who's in love with the mug."],["cock-tale","Not Your Average Cock Tale","Two mugs. Zero apologies."]];
-  var sg=document.getElementById("shirts");
-  SH.forEach(function(x){
-    var b=document.createElement("button");b.type="button";b.className="shirt";
-    b.innerHTML='<div class="sbox"><img loading="lazy" src="img/shirt-'+x[0]+'.webp" alt="'+x[1]+' design" width="720" height="720"></div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>';
-    b.addEventListener("click",function(){var i=document.getElementById("lbImg");i.src="img/shirt-"+x[0]+".webp";i.alt=x[1];document.getElementById("lbCap").textContent=x[1];document.getElementById("lb").classList.add("on");document.getElementById("lbX").focus()});
-    sg.appendChild(b);
-  });
-  var lb=document.getElementById("lb");
-  function closeLb(){lb.classList.remove("on")}
-  document.getElementById("lbX").addEventListener("click",closeLb);
-  lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
 })();
 </script>
 </body>
