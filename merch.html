@@ -65,13 +65,68 @@ section{padding:clamp(48px,8vw,96px) clamp(16px,5vw,64px)}
 @media (max-width:760px){.shirts{grid-template-columns:1fr 1fr}}
 @media (max-width:440px){.shirts{grid-template-columns:1fr}}
 </style>
-<style>.sec-title em{font-style:normal}#merch .btn.s{border-color:var(--amber);box-shadow:0 5px 0 var(--amber)}</style>
+<style>
+.sec-title em{font-style:normal}
+#merch .btn.s{border-color:var(--amber);box-shadow:0 5px 0 var(--amber)}
+.shirt{cursor:default}
+.shirt:hover{transform:none}
+.shirt .zoom{display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in;font:inherit;color:inherit}
+.shirt .zoom:hover .sbox{transform:translateY(-4px) rotate(-.8deg)}
+.sbox{transition:transform .15s}
+.buy{margin-top:12px;font-family:"Bowlby One",system-ui,sans-serif;font-size:15px;padding:10px 16px;border-radius:12px;border:3px solid var(--brown);background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--brown)}
+.buy:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--brown)}
+.buy[disabled]{background:#2b7a3d;cursor:default;transform:none;box-shadow:0 4px 0 var(--brown)}
+.buy.err{background:#7a4a2b}
+.gear{margin-top:70px;border-top:4px dashed var(--amber);padding-top:50px}
+.gear h3.gt{font-size:clamp(28px,4.4vw,48px);color:var(--amber);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tagE{font-family:"Nunito",system-ui,sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--amber);color:var(--brown);padding:6px 12px;border-radius:999px}
+.gear p.gp{font-weight:700;font-size:17px;color:var(--cream2);max-width:40em;margin:12px 0 24px}
+.gphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gphotos button{background:var(--cream);border:4px solid var(--amber);border-radius:18px;padding:0;overflow:hidden;cursor:zoom-in;display:block}
+.gphotos img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.gbuy{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gbuy .buy{margin-top:0}
+.notify{margin-top:70px;background:var(--cream);color:var(--brown);border:5px solid var(--amber);border-radius:26px;padding:clamp(22px,4vw,40px);box-shadow:10px 10px 0 var(--red)}
+.notify h3{font-size:clamp(26px,4vw,40px);color:var(--red);margin-bottom:8px}
+.notify p{font-weight:700;margin-bottom:18px}
+.notify form{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.notify input[type=email]{flex:1 1 260px;font:700 17px "Nunito",system-ui,sans-serif;padding:13px 14px;border:3px solid var(--brown);border-radius:12px;background:#fff;color:var(--brown)}
+.notify label.chk{flex:1 1 100%;font-weight:800;font-size:15px;display:flex;gap:10px;align-items:center}
+.notify label.chk input{width:20px;height:20px;accent-color:var(--red)}
+.notify .msg{flex:1 1 100%;font-weight:800;min-height:1.4em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:640px){.gphotos{grid-template-columns:1fr}}
+</style>
 <section id="merch" style="min-height:70vh">
   <div class="wrap">
     <h2 class="sec-title">Wear the <em style="color:var(--cream)">Bird.</em></h2>
     <p class="sec-sub">Rooster badges headed for shirts. Tap one to see it up close. Not for sale yet, but the flock is getting ready.</p>
     <div class="shirts" id="shirts"></div>
     <div class="soon">Coming soon</div>
+
+    <div class="gear" id="gear">
+      <h3 class="gt">The K6 Keg Pack <span class="tagE">Early version</span></h3>
+      <p class="gp">Our first-run keg backpack, built to haul a keg to wherever the party is. This one carries the original Brewster mark. It is not for sale yet. If enough people want one, we'll make a proper version with the rooster.</p>
+      <div class="gphotos">
+        <button type="button" data-src="img/bp-k6-duffel.webp" data-alt="Brewster K6 keg backpack next to the matching Brewster bag and a mug of beer" data-cap="The K6 Keg Pack (early version)"><img loading="lazy" src="img/bp-k6-duffel.webp" alt="Brewster K6 keg backpack next to the matching Brewster bag and a mug of beer"></button>
+        <button type="button" data-src="img/bp-k6-pair.webp" data-alt="Brewster K6 keg backpack standing beside the Brewster bag" data-cap="The K6 Keg Pack (early version)"><img loading="lazy" src="img/bp-k6-pair.webp" alt="Brewster K6 keg backpack standing beside the Brewster bag"></button>
+        <button type="button" data-src="img/bp-logo-mug.webp" data-alt="Close up of the Brewster logo on the bag beside a mug of beer" data-cap="The original Brewster mark"><img loading="lazy" src="img/bp-logo-mug.webp" alt="Close up of the Brewster logo on the bag beside a mug of beer"></button>
+      </div>
+      <div class="gbuy"><button class="buy" type="button" data-design="keg-backpack-k6">I'd buy this</button></div>
+    </div>
+
+    <div class="notify" id="notify">
+      <h3>Tell me when it drops.</h3>
+      <p>Leave your email and we'll let you know when Brewster merch is ready. That's the only thing we'll email you about.</p>
+      <form id="nf" novalidate>
+        <input type="email" id="nfEmail" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+        <input class="hp" type="text" id="nfHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn p" type="submit" id="nfGo">Notify me</button>
+        <label class="chk"><input type="checkbox" id="nf21"> I'm 21 or older</label>
+        <div class="msg" id="nfMsg" role="status"></div>
+      </form>
+    </div>
+
     <p style="margin-top:28px"><a class="btn s" href="index.html#toasts">Read the toasts while you wait</a></p>
   </div>
 </section>
@@ -90,19 +145,51 @@ footer img{height:110px;width:auto;margin:0 auto 6px;display:block}
 </footer>
 <script>
 (function(){
+  var SB_URL="https://kopwmsaoyczydbxmrduc.supabase.co";
+  var SB_KEY="sb_publishable_x56kWukW5hlPRI4iqAXa2A_RSI0lnfq";
+  function save(row){
+    return fetch(SB_URL+"/rest/v1/merch_interest",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})
+      .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status)});
+  }
+  function had(k){try{return localStorage.getItem("bw_"+k)==="1"}catch(e){return false}}
+  function mark(k){try{localStorage.setItem("bw_"+k,"1")}catch(e){}}
+  function wireBuy(btn){
+    var d=btn.dataset.design;
+    if(had(d)){btn.textContent="Thanks, noted";btn.disabled=true;return}
+    btn.addEventListener("click",function(){
+      btn.disabled=true;var o=btn.textContent;btn.textContent="Saving...";
+      save({design:d,is_21_plus:false}).then(function(){mark(d);btn.textContent="Thanks, noted"})
+      .catch(function(){btn.disabled=false;btn.classList.add("err");btn.textContent="Couldn't save. Try again";setTimeout(function(){btn.classList.remove("err");btn.textContent=o},2500)});
+    });
+  }
   var SH=[["never-fly-solo","Never Fly Solo","Brewster's Law, in badge form."],["free-range","Free Range Drinking","Lawn chair. Shades. No plans."],["ipa-lot","IPA Lot When I Drink","For the friend who gets sentimental."],["dont-count","Roosters Don't Count Beers","They make beers count."],["wish-beer","Wish You Were Beer","For the one who's in love with the mug."],["cock-tale","Not Your Average Cock Tale","Two mugs. Zero apologies."]];
   var sg=document.getElementById("shirts");
-  SH.forEach(function(x){
-    var b=document.createElement("button");b.type="button";b.className="shirt";
-    b.innerHTML='<div class="sbox"><img loading="lazy" src="img/shirt-'+x[0]+'.webp" alt="'+x[1]+' design" width="720" height="720"></div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>';
-    b.addEventListener("click",function(){var i=document.getElementById("lbImg");i.src="img/shirt-"+x[0]+".webp";i.alt=x[1];document.getElementById("lbCap").textContent=x[1];document.getElementById("lb").classList.add("on");document.getElementById("lbX").focus()});
-    sg.appendChild(b);
-  });
   var lb=document.getElementById("lb");
+  function openLb(src,alt,cap){var i=document.getElementById("lbImg");i.src=src;i.alt=alt;document.getElementById("lbCap").textContent=cap;lb.classList.add("on");document.getElementById("lbX").focus()}
   function closeLb(){lb.classList.remove("on")}
+  SH.forEach(function(x){
+    var c=document.createElement("div");c.className="shirt";
+    c.innerHTML='<button type="button" class="zoom" aria-label="View '+x[1]+' larger"><div class="sbox"><img loading="lazy" src="img/shirt-'+x[0]+'.webp" alt="'+x[1]+' design" width="720" height="720"></div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></button><button type="button" class="buy" data-design="'+x[0]+'">I\'d buy this</button>';
+    c.querySelector(".zoom").addEventListener("click",function(){openLb("img/shirt-"+x[0]+".webp",x[1],x[1])});
+    sg.appendChild(c);
+  });
+  document.querySelectorAll(".gphotos button").forEach(function(b){b.addEventListener("click",function(){openLb(b.dataset.src,b.dataset.alt,b.dataset.cap)})});
+  document.querySelectorAll(".buy").forEach(wireBuy);
   document.getElementById("lbX").addEventListener("click",closeLb);
   lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
+
+  var f=document.getElementById("nf"),msg=document.getElementById("nfMsg"),go=document.getElementById("nfGo");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=document.getElementById("nfEmail").value.trim(),ok21=document.getElementById("nf21").checked;
+    if(document.getElementById("nfHp").value){return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent="That email doesn't look right.";return}
+    if(!ok21){msg.textContent="Please confirm you're 21 or older.";return}
+    go.disabled=true;msg.textContent="Saving...";
+    save({design:"notify-me",email:em,is_21_plus:true}).then(function(){mark("notify");msg.textContent="You're on the list. Never fly solo.";f.reset()})
+    .catch(function(){msg.textContent="Couldn't save that. Please try again in a bit."}).then(function(){go.disabled=false});
+  });
 })();
 </script>
 </body>

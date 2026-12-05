@@ -29,6 +29,12 @@ Open `index.html` in a browser. Or `python3 -m http.server` and visit http://loc
 4. Wait for DNS, then tick "Enforce HTTPS" in Settings > Pages.
 Check GitHub's current Pages docs before step 2 in case the addresses have changed.
 
+## Merch interest (Supabase)
+- The merch page saves "I'd buy this" taps and "notify me" emails to a Supabase table, `merch_interest`.
+- Schema: `supabase/schema.sql`. Visitors can only insert; read the data in the Supabase dashboard (Table Editor).
+- The project URL and the publishable key are in `merch.html`. They are meant to be public. Never put the secret or service_role key in this repo.
+- Anyone can post to the table, so expect some junk rows. Filter or delete them in the dashboard.
+
 ## Before launch
 - Swap in the final "Brewster's Rules" list.
 - Decide on the innuendo lines ("Not Your Average Cock Tale", "Where the Cocks Hang Out") for social and merch. Fine for the site; check platform and print-on-demand policies.
