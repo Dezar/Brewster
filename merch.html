@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merch | Brewster. Never fly solo.</title>
 <meta name="description" content="Brewster rooster badge designs headed for shirts. Never fly solo.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="canonical" href="https://brewster.beer/merch.html">
+<meta name="theme-color" content="#14284b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brewster">
+<meta property="og:title" content="Brewster Merch | Never fly solo.">
+<meta property="og:description" content="Rooster badge designs headed for shirts, plus the early-version K6 Keg Pack. Tell us what you would buy. 21+.">
+<meta property="og:url" content="https://brewster.beer/merch.html">
+<meta property="og:image" content="https://brewster.beer/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brewster Merch | Never fly solo.">
+<meta name="twitter:description" content="Rooster badge designs headed for shirts, plus the early-version K6 Keg Pack. Tell us what you would buy. 21+.">
+<meta name="twitter:image" content="https://brewster.beer/img/og.png">
 <style>
 :root{--cream:#fff4d9;--cream2:#ffe9b0;--brown:#14284b;--brown2:#2b4472;--amber:#f5a623;--orange:#ee7b1a;--red:#d62d20;--ink:#0e1a33;--foam:#fffaf0}
 @media (prefers-color-scheme:dark){:root{--cream:#fff4d9}}
@@ -149,7 +162,7 @@ footer img{height:110px;width:auto;margin:0 auto 6px;display:block}
   var SB_KEY="sb_publishable_x56kWukW5hlPRI4iqAXa2A_RSI0lnfq";
   function save(row){
     return fetch(SB_URL+"/rest/v1/merch_interest",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})
-      .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status)});
+      .then(function(r){if(r.ok)return;return r.text().then(function(t){var e=new Error("HTTP "+r.status+" "+t);e.status=r.status;console.error("Brewster save failed:",r.status,t);throw e})});
   }
   function had(k){try{return localStorage.getItem("bw_"+k)==="1"}catch(e){return false}}
   function mark(k){try{localStorage.setItem("bw_"+k,"1")}catch(e){}}
@@ -159,7 +172,7 @@ footer img{height:110px;width:auto;margin:0 auto 6px;display:block}
     btn.addEventListener("click",function(){
       btn.disabled=true;var o=btn.textContent;btn.textContent="Saving...";
       save({design:d,is_21_plus:false}).then(function(){mark(d);btn.textContent="Thanks, noted"})
-      .catch(function(){btn.disabled=false;btn.classList.add("err");btn.textContent="Couldn't save. Try again";setTimeout(function(){btn.classList.remove("err");btn.textContent=o},2500)});
+      .catch(function(err){btn.disabled=false;btn.classList.add("err");btn.textContent="Couldn't save"+(err&&err.status?" ("+err.status+")":"");setTimeout(function(){btn.classList.remove("err");btn.textContent=o},4000)});
     });
   }
   var SH=[["never-fly-solo","Never Fly Solo","Brewster's Law, in badge form."],["free-range","Free Range Drinking","Lawn chair. Shades. No plans."],["ipa-lot","IPA Lot When I Drink","For the friend who gets sentimental."],["dont-count","Roosters Don't Count Beers","They make beers count."],["wish-beer","Wish You Were Beer","For the one who's in love with the mug."],["cock-tale","Not Your Average Cock Tale","Two mugs. Zero apologies."]];
@@ -188,7 +201,7 @@ footer img{height:110px;width:auto;margin:0 auto 6px;display:block}
     if(!ok21){msg.textContent="Please confirm you're 21 or older.";return}
     go.disabled=true;msg.textContent="Saving...";
     save({design:"notify-me",email:em,is_21_plus:true}).then(function(){mark("notify");msg.textContent="You're on the list. Never fly solo.";f.reset()})
-    .catch(function(){msg.textContent="Couldn't save that. Please try again in a bit."}).then(function(){go.disabled=false});
+    .catch(function(err){msg.textContent="Couldn't save that"+(err&&err.status?" ("+err.status+")":"")+". Please try again in a bit."}).then(function(){go.disabled=false});
   });
 })();
 </script>
