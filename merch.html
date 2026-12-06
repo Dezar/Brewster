@@ -6,6 +6,8 @@
 <title>Merch | Brewster. Never fly solo.</title>
 <meta name="description" content="Brewster rooster badge designs headed for shirts. Never fly solo.">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7W6QYKYZ49"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-7W6QYKYZ49");</script>
 <link rel="canonical" href="https://brewster.beer/merch.html">
 <meta name="theme-color" content="#14284b">
 <meta property="og:type" content="website">
@@ -107,6 +109,17 @@ section{padding:clamp(48px,8vw,96px) clamp(16px,5vw,64px)}
 .notify label.chk{flex:1 1 100%;font-weight:800;font-size:15px;display:flex;gap:10px;align-items:center}
 .notify label.chk input{width:20px;height:20px;accent-color:var(--red)}
 .notify .msg{flex:1 1 100%;font-weight:800;min-height:1.4em}
+.mini{margin-top:12px;background:var(--cream);color:var(--brown);border:3px solid var(--amber);border-radius:14px;padding:12px;text-align:left;font-weight:800;font-size:14px}
+.mini p{margin-bottom:8px}
+.mini input[type=email]{width:100%;font:700 15px "Nunito",system-ui,sans-serif;padding:10px;border:2px solid var(--brown);border-radius:10px;background:#fff;color:var(--brown);margin-bottom:8px}
+.mini label{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.mini label input{width:18px;height:18px;accent-color:var(--red)}
+.mini .row{display:flex;gap:8px;flex-wrap:wrap}
+.mini .row button{font:800 14px "Nunito",system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--brown);cursor:pointer;background:var(--red);color:#fff}
+.mini .row button.no{background:var(--cream);color:var(--brown)}
+.mini .mmsg{margin-top:6px;min-height:1.2em}
+.gbuy{align-items:flex-start}
+.gbuy .mini{max-width:360px;margin-top:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:640px){.gphotos{grid-template-columns:1fr}}
 </style>
@@ -166,12 +179,27 @@ footer img{height:110px;width:auto;margin:0 auto 6px;display:block}
   }
   function had(k){try{return localStorage.getItem("bw_"+k)==="1"}catch(e){return false}}
   function mark(k){try{localStorage.setItem("bw_"+k,"1")}catch(e){}}
+  function askEmail(btn,d){
+    var box=document.createElement("div");box.className="mini";
+    box.innerHTML='<p>Want a heads-up when it is ready?</p><input type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address"><label><input type="checkbox"> I\'m 21 or older</label><div class="row"><button type="button" class="go">Notify me</button><button type="button" class="no">No thanks</button></div><div class="mmsg" role="status"></div>';
+    btn.parentNode.appendChild(box);
+    var em=box.querySelector("input[type=email]"),ck=box.querySelector("label input"),mm=box.querySelector(".mmsg"),go=box.querySelector(".go");
+    box.querySelector(".no").addEventListener("click",function(){box.remove()});
+    go.addEventListener("click",function(){
+      var v=em.value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){mm.textContent="That email doesn't look right.";return}
+      if(!ck.checked){mm.textContent="Please confirm you're 21 or older.";return}
+      go.disabled=true;mm.textContent="Saving...";
+      save({design:d,email:v,is_21_plus:true}).then(function(){mm.textContent="You're on the list. Never fly solo.";box.querySelector(".row").remove();em.remove();box.querySelector("label").remove();box.querySelector("p").remove()})
+      .catch(function(err){go.disabled=false;mm.textContent="Couldn't save that"+(err&&err.status?" ("+err.status+")":"")+". Try again."});
+    });
+  }
   function wireBuy(btn){
     var d=btn.dataset.design;
     if(had(d)){btn.textContent="Thanks, noted";btn.disabled=true;return}
     btn.addEventListener("click",function(){
       btn.disabled=true;var o=btn.textContent;btn.textContent="Saving...";
-      save({design:d,is_21_plus:false}).then(function(){mark(d);btn.textContent="Thanks, noted"})
+      save({design:d,is_21_plus:false}).then(function(){mark(d);btn.textContent="Thanks, noted";if(window.gtag)gtag("event","merch_interest",{design:d});askEmail(btn,d)})
       .catch(function(err){btn.disabled=false;btn.classList.add("err");btn.textContent="Couldn't save"+(err&&err.status?" ("+err.status+")":"");setTimeout(function(){btn.classList.remove("err");btn.textContent=o},4000)});
     });
   }
